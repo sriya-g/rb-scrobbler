@@ -21,13 +21,25 @@ Some pre compiled binaries are available in releases.
 
 The following instructions assume that the binary is within your PATH or your shell is inside the binary's directory.
 
-On first start you'll need to authenticate yourself with last.fm
+On first start you'll need to authenticate yourself.
+
+For last.fm:
 
 `rb-scrobbler -auth`
 
-Which will direct you to a URL that asks you to allow access after which the program is ready to use:
+Which will direct you to a URL that asks you to allow access.
 
-`rb-scrobbler -f [PATH-TO-LOG] -o [OFFSET-FROM-UTC (IN HOURS)]`
+For ListenBrainz:
+
+`rb-scrobbler -service listenbrainz -auth`
+
+Which will ask you to enter your ListenBrainz User Token (obtained from https://listenbrainz.org/settings/).
+
+Once authenticated, the program is ready to use:
+
+`rb-scrobbler -service [SERVICE] -f [PATH-TO-LOG] -o [OFFSET-FROM-UTC (IN HOURS)]`
+
+**NOTE**: `-service` defaults to `lastfm`. Valid values are `lastfm`, `listenbrainz`, and `both`.
 
 **NOTE**: Offset is in hours. If you say happen to live in a timezone ten and a half hours behind UTC enter it as -10.5
 
@@ -85,7 +97,7 @@ As with everything built on the last.fm API; scrobbles older than two weeks will
 
 ## TODO / Bugs / Wishlist
 
-   * libre.fm/musicbrainz support
+   * libre.fm support
 
 ## Built With
 
